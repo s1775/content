@@ -7,7 +7,7 @@ services:
       - clickhouse_data:/var/lib/clickhouse:Z
       - clickhouse_logs:/var/log/clickhouse-server:Z
       - clickhouse_conf:/etc/clickhouse-server:Z
-    ports: ['6379:6379']
+    ports: ['8123:8123', '9000:9000']
     networks: ['example_net']
     healthcheck:
       test: ['CMD', '', '']
