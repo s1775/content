@@ -102,6 +102,7 @@ table inet filter {
     type filter hook forward priority 0; policy drop;
     # <...>
     # Podman.
+    ct state { established, related } accept
     iifname "podman*" accept
     oifname "podman*" accept
     # <...>
