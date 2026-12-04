@@ -79,7 +79,7 @@ export CL_VER="26.9.*"
 - Установить пакеты ClickHouse версии `26.9.*`:
 
 ```bash
-apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client=${CL_VER}" "clickhouse-common-static=${CL_VER}"
+[[ ! -v 'CL_VER' ]] && return; apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client=${CL_VER}" "clickhouse-common-static=${CL_VER}"
 ```
 
 - Создать файлы предпочтений `/etc/apt/preferences.d/clickhouse.pref` со следующим содержанием:
