@@ -67,3 +67,17 @@ curl -fsSL 'https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key' | g
 ```bash
 apt update && apt install --yes clickhouse-server clickhouse-client
 ```
+
+### Специальная версия
+
+- Экспортировать переменные окружения с версией ClickHouse = `26.9.*`:
+
+```bash
+export CL_VER="26.9.*"
+```
+
+- Установить пакеты ClickHouse версии `26.9.*`:
+
+```bash
+apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client=${CL_VER}" "clickhouse-common-static=${CL_VER}"
+```
