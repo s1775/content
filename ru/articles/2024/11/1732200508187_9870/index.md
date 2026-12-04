@@ -253,6 +253,26 @@ echo "alter extension timescaledb update;" | sudo -u 'postgres' psql 'zabbix'
 systemctl start zabbix-server zabbix-agent2
 ```
 
+### ClickHouse
+
+- Войти в терминал ClickHouse под пользователем `default`:
+
+```bash
+clickhouse-client --user 'default'
+```
+
+- Создать таблицу `zabbix`, пользователя `zabbix` и дать соответствующие разрешения:
+
+```sql
+create database if not exists zabbix; create user if not exists zabbix identified with sha256_password by 'SECRET'; grant create, alter, drop, insert, select, update, optimize on zabbix.* to zabbix; quit
+```
+
+- Импортировать схему Zabbix History в базу данных ClickHouse с TTL в 5 лет и разделами `toYYYYMM`:
+
+```bash
+/usr/share/zabbix/sql-scripts/clickhouse/history_all.sh --server 'http://127.0.0.1:8123' --db 'zabbix' --user 'zabbix' --password 'SECRET' --ttl '157680000' --partition 'toYYYYMM'
+```
+
 ## Zabbix Agent
 
 Установка и настройка Zabbix Agent.
