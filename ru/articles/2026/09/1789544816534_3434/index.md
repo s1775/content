@@ -81,3 +81,9 @@ export CL_VER="26.9.*"
 ```bash
 apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client=${CL_VER}" "clickhouse-common-static=${CL_VER}"
 ```
+
+- Заморозить пакеты ClickHouse:
+
+```bash
+apt-mark hold clickhouse-server clickhouse-client clickhouse-common-static
+```
