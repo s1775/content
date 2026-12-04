@@ -84,7 +84,7 @@ apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client
 
 - Создать файлы предпочтений `/etc/apt/preferences.d/clickhouse.pref` со следующим содержанием:
 
-```bash
+```
 Package: clickhouse-*
 Pin: version 26.9.*
 Pin-Priority: 600
