@@ -116,13 +116,13 @@ u='zabbix'; d='zabbix'; echo 'create extension if not exists timescaledb cascade
 DBPassword=password
 ```
 
-### Настройка Angie
+### Angie
 
 - Создать файл `/etc/angie/http.d/zabbix.conf` со следующим содержанием:
 
 {{< file "angie.zabbix.conf" "nginx" >}}
 
-### Настройка PHP-FPM
+### PHP-FPM
 
 - Создать файл `/etc/php/<VER>/fpm/pool.d/zabbix.conf` со следующим содержанием:
 
