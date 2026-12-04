@@ -82,8 +82,10 @@ export CL_VER="26.9.*"
 apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client=${CL_VER}" "clickhouse-common-static=${CL_VER}"
 ```
 
-- Заморозить пакеты ClickHouse:
+- Создать файлы предпочтений `/etc/apt/preferences.d/clickhouse.pref` со следующим содержанием:
 
 ```bash
-apt-mark hold clickhouse-server clickhouse-client clickhouse-common-static
+Package: clickhouse-*
+Pin: version 26.9.*
+Pin-Priority: 600
 ```
