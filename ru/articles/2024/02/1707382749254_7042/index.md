@@ -147,7 +147,7 @@ zfs set atime=off zroot
 - Скачиваем конфигурацию:
 
 ```bash
-curl -fsSLo '/usr/local/etc/zshrc.grml' 'https://git.grml.org/f/grml-etc-core/etc/zsh/zshrc'
+curl --retry 10 --retry-all-errors -fsSLo '/usr/local/etc/zshrc.grml' 'https://git.grml.org/f/grml-etc-core/etc/zsh/zshrc'
 ```
 
 - Редактируем `~/.zshrc`:

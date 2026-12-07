@@ -1,0 +1,3 @@
+Package: timescaledb-2-*
+Pin: version 2.29.*
+Pin-Priority: 600

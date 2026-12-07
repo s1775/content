@@ -78,10 +78,8 @@ curl -fsSL 'https://packagecloud.io/timescale/timescaledb/gpgkey' | gpg --dearmo
 [[ ! -v 'PGSQL_VER' || ! -v 'TSDB_VER' ]] && return; apt update && apt install --yes timescaledb-2-postgresql-${PGSQL_VER}=${TSDB_VER} timescaledb-2-loader-postgresql-${PGSQL_VER}=${TSDB_VER} timescaledb-tools
 ```
 
-- Создать файлы предпочтений `/etc/apt/preferences.d/timescaledb.pref` со следующим содержанием:
+- Скачать файл предпочтений в `/etc/apt/preferences.d/`:
 
-```
-Package: timescaledb-2-*
-Pin: version 2.29.*
-Pin-Priority: 600
+```bash
+f=('timescaledb'); d='/etc/apt/preferences.d'; s='https://libsys.ru/ru/2025/02/5dfddacb-ebc0-5c96-9598-39649fa484bc'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.pref" "${s}/${i}.pref"; done
 ```

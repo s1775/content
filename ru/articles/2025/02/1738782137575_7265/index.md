@@ -60,34 +60,34 @@ export PHP_VER='8.5'
 - Скачать и установить ключ репозитория:
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://libsys.ru/ru/2025/02/9bd1261d-3842-5859-8202-2e1d7a5ba9f4/php.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://libsys.ru/ru/2025/02/9bd1261d-3842-5859-8202-2e1d7a5ba9f4/php.gpg'
 ```
 
 {{< alert "tip" >}}
 Ключ можно скачать со следующих зеркал:
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://packages.sury.org/php/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://packages.sury.org/php/apt.gpg'
 ```
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://packages.sury.su/php/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://packages.sury.su/php/apt.gpg'
 ```
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://mirror.metanet.ch/sury/php/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://mirror.metanet.ch/sury/php/apt.gpg'
 ```
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://debian.octopuce.fr/sury-php/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://debian.octopuce.fr/sury-php/apt.gpg'
 ```
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://mirror.yandex.ru/mirrors/packages.sury.org/php/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://mirror.yandex.ru/mirrors/packages.sury.org/php/apt.gpg'
 ```
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://ftp.mpi-inf.mpg.de/mirrors/linux/mirror/deb.sury.org/repositories/php/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/php.gpg' 'https://ftp.mpi-inf.mpg.de/mirrors/linux/mirror/deb.sury.org/repositories/php/apt.gpg'
 ```
 {{< /alert >}}
 
@@ -110,11 +110,11 @@ curl -fsSLo '/etc/apt/keyrings/php.gpg' 'https://ftp.mpi-inf.mpg.de/mirrors/linu
 - Скачать файлы локальной конфигурации в `/etc/php/<VER>/fpm/conf.d/`:
 
 ```bash
-[[ ! -v 'PHP_VER' ]] && return; f=('php' 'php.cgi' 'php.date' 'php.mail' 'php.mbstring'); d="/etc/php/${PHP_VER}/fpm/conf.d"; s='https://libsys.ru/ru/2025/02/9bd1261d-3842-5859-8202-2e1d7a5ba9f4'; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i##*.}.local.ini" "${s}/${i}.ini"; done
+[[ ! -v 'PHP_VER' ]] && return; f=('php' 'php.cgi' 'php.date' 'php.mail' 'php.mbstring'); d="/etc/php/${PHP_VER}/fpm/conf.d"; s='https://libsys.ru/ru/2025/02/9bd1261d-3842-5859-8202-2e1d7a5ba9f4'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i##*.}.local.ini" "${s}/${i}.ini"; done
 ```
 
 - Скачать файл конфигурации пула `main` в `/etc/php/<VER>/fpm/pool.d/`:
 
 ```bash
-[[ ! -v 'PHP_VER' ]] && return; f=('main'); d="/etc/php/${PHP_VER}/fpm/pool.d"; s='https://libsys.ru/ru/2025/02/9bd1261d-3842-5859-8202-2e1d7a5ba9f4'; [[ ! -d '/var/log/php-fpm' ]] && mkdir '/var/log/php-fpm'; for i in "${f[@]}"; do curl -fsSLo "${d}/${i}.conf" "${s}/pool.${i}.conf"; done
+[[ ! -v 'PHP_VER' ]] && return; f=('main'); d="/etc/php/${PHP_VER}/fpm/pool.d"; s='https://libsys.ru/ru/2025/02/9bd1261d-3842-5859-8202-2e1d7a5ba9f4'; [[ ! -d '/var/log/php-fpm' ]] && mkdir '/var/log/php-fpm'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.conf" "${s}/pool.${i}.conf"; done
 ```

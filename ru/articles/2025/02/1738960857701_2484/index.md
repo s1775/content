@@ -52,14 +52,14 @@ Summary...
 - Скачать и установить ключ репозитория:
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/nginx.gpg' 'https://libsys.ru/ru/2025/02/b1575a3b-752b-5fdf-be6b-2ec04979e0f8/nginx.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/nginx.gpg' 'https://libsys.ru/ru/2025/02/b1575a3b-752b-5fdf-be6b-2ec04979e0f8/nginx.gpg'
 ```
 
 {{< alert "tip" >}}
 Ключ можно скачать с зеркала:
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/nginx.gpg' 'https://packages.sury.su/nginx-mainline/apt.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/nginx.gpg' 'https://packages.sury.su/nginx-mainline/apt.gpg'
 ```
 {{< /alert >}}
 

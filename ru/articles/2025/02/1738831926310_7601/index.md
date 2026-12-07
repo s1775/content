@@ -83,11 +83,11 @@ curl -fsSL 'https://artifacts.opensearch.org/publickeys/opensearch-release.pgp' 
 - Скачать файл основной конфигурации `opensearch.yml` в `/etc/opensearch/`:
 
 ```bash
-f=('opensearch'); d='/etc/opensearch'; s='https://libsys.ru/ru/2025/02/0c18558e-b4e1-5713-aead-9b767d14e99c'; for i in "${f[@]}"; do [[ -f "${d}/${i}.yml" && ! -f "${d}/${i}.yml.orig" ]] && mv "${d}/${i}.yml" "${d}/${i}.yml.orig"; curl -fsSLo "${d}/${i}.yml" "${s}/${i}.yml" && chown opensearch:opensearch "${d}/${i}.yml" && chmod 640 "${d}/${i}.yml"; done
+f=('opensearch'); d='/etc/opensearch'; s='https://libsys.ru/ru/2025/02/0c18558e-b4e1-5713-aead-9b767d14e99c'; for i in "${f[@]}"; do [[ -f "${d}/${i}.yml" && ! -f "${d}/${i}.yml.orig" ]] && mv "${d}/${i}.yml" "${d}/${i}.yml.orig"; curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.yml" "${s}/${i}.yml" && chown opensearch:opensearch "${d}/${i}.yml" && chmod 640 "${d}/${i}.yml"; done
 ```
 
 - Скачать файлы локальной конфигурации в `/etc/opensearch/jvm.options.d/`:
 
 ```bash
-f=('jvm'); d='/etc/opensearch/jvm.options.d'; s='https://libsys.ru/ru/2025/02/0c18558e-b4e1-5713-aead-9b767d14e99c'; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i}.local.options" "${s}/${i}.options" && chown opensearch:opensearch "${d}/90-${i}.local.options" && chmod 640 "${d}/90-${i}.local.options"; done
+f=('jvm'); d='/etc/opensearch/jvm.options.d'; s='https://libsys.ru/ru/2025/02/0c18558e-b4e1-5713-aead-9b767d14e99c'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i}.local.options" "${s}/${i}.options" && chown opensearch:opensearch "${d}/90-${i}.local.options" && chmod 640 "${d}/90-${i}.local.options"; done
 ```

@@ -80,5 +80,5 @@ apt update && apt install --yes rsyslog
 - Скачать файлы локальной конфигурации в `/etc/rsyslog.d/`:
 
 ```bash
-f=('local'); d='/etc/rsyslog.d'; s='https://libsys.ru/ru/2025/02/a931d52d-3358-57f7-8c66-b2bad6d3dcac'; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i}.conf" "${s}/${i}.conf"; done
+f=('local'); d='/etc/rsyslog.d'; s='https://libsys.ru/ru/2025/02/a931d52d-3358-57f7-8c66-b2bad6d3dcac'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i}.conf" "${s}/${i}.conf"; done
 ```

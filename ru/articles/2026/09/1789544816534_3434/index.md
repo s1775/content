@@ -68,24 +68,26 @@ curl -fsSL 'https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key' | g
 apt update && apt install --yes clickhouse-server clickhouse-client
 ```
 
-### Специальная версия
+{{< alert "tip" >}}
 
-- Экспортировать переменные окружения с версией ClickHouse = `26.9.*`:
+Для установки конкретной версии, например, `26.9.*`, необходимо выполнить следующие шаги:
+
+- Скачать файл предпочтений в `/etc/apt/preferences.d/`:
 
 ```bash
-export CL_VER="26.9.*"
+f=('clickhouse'); d='/etc/apt/preferences.d'; s='https://libsys.ru/ru/2026/09/8385e0b9-01e2-5927-ba3e-fa7df4e6eb62'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.pref" "${s}/${i}.pref"; done
 ```
 
 - Установить пакеты ClickHouse версии `26.9.*`:
 
 ```bash
-[[ ! -v 'CL_VER' ]] && return; apt update && apt install --yes "clickhouse-server=${CL_VER}" "clickhouse-client=${CL_VER}" "clickhouse-common-static=${CL_VER}"
+apt update && apt install --yes clickhouse-server clickhouse-client
 ```
 
-- Создать файлы предпочтений `/etc/apt/preferences.d/clickhouse.pref` со следующим содержанием:
+{{< / alert >}}
 
-```
-Package: clickhouse-*
-Pin: version 26.9.*
-Pin-Priority: 600
+- Скачать файлы конфигурации:
+
+```bash
+f=('config.d/local.xml' 'config.d/paths.xml' 'users.d/async.xml'); d="/etc/clickhouse-server"; s='https://libsys.ru/ru/2026/09/8385e0b9-01e2-5927-ba3e-fa7df4e6eb62'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}" "${s}/${i##*/}"; done
 ```

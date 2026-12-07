@@ -54,7 +54,7 @@ draft: 1
 - Скачать скрипты для настройки CA:
 
 ```bash
-f=('app.ca.sh' 'app.ca.cert.create.sh' 'app.ca.cert.revoke.sh' 'app.ca.cert.sign.sh'); d="${HOME}/ca"; s="https://raw.githubusercontent.com/pkgstore/bash-ssl/refs/heads/main"; mkdir "${d}" && for i in ${f[@]}; do curl -fsSLo "${d}/${i}" "${s}/${i}"; done && { cd "${d}" || exit 1; }
+f=('app.ca.sh' 'app.ca.cert.create.sh' 'app.ca.cert.revoke.sh' 'app.ca.cert.sign.sh'); d="${HOME}/ca"; s="https://raw.githubusercontent.com/pkgstore/bash-ssl/refs/heads/main"; mkdir "${d}" && for i in ${f[@]}; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}" "${s}/${i}"; done && { cd "${d}" || exit 1; }
 ```
 
 - Настроить основной и промежуточный ЦС:

@@ -60,7 +60,7 @@ export MARIADB_VER='12.3'
 - Скачать и установить ключ репозитория:
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/mariadb.gpg' 'https://mariadb.org/mariadb_release_signing_key.pgp'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/mariadb.gpg' 'https://mariadb.org/mariadb_release_signing_key.pgp'
 ```
 
 - Создать файл репозитория `/etc/apt/sources.list.d/mariadb.sources`:
@@ -82,7 +82,7 @@ apt update && apt install --yes mariadb-server && systemctl stop mariadb.service
 - Скачать файлы локальной конфигурации в `/etc/mysql/mariadb.conf.d/`:
 
 ```bash
-f=('server' 'mariadb-dump'); d='/etc/mysql/mariadb.conf.d'; s='https://libsys.ru/ru/2025/02/0068df20-232a-55a2-a487-52dc746a4f47'; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i}.local.cnf" "${s}/${i}.cnf"; done
+f=('server' 'mariadb-dump'); d='/etc/mysql/mariadb.conf.d'; s='https://libsys.ru/ru/2025/02/0068df20-232a-55a2-a487-52dc746a4f47'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i}.local.cnf" "${s}/${i}.cnf"; done
 ```
 
 - Удалить файлы в директории `/var/lib/mysql` и инициализировать стандартные базы данных:

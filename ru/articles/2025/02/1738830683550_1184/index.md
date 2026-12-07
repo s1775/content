@@ -83,11 +83,11 @@ apt update && apt install --yes elasticsearch
 - Скачать файл основной конфигурации `elasticsearch.yml` в `/etc/elasticsearch/`:
 
 ```bash
-f=('elasticsearch'); d='/etc/elasticsearch'; s='https://libsys.ru/ru/2025/02/6542fa14-41f4-5309-98c0-a3bac519b93d'; for i in "${f[@]}"; do [[ -f "${d}/${i}.yml" && ! -f "${d}/${i}.yml.orig" ]] && mv "${d}/${i}.yml" "${d}/${i}.yml.orig"; curl -fsSLo "${d}/${i}.yml" "${s}/${i}.yml" && chown root:elasticsearch "${d}/${i}.yml" && chmod 660 "${d}/${i}.yml"; done
+f=('elasticsearch'); d='/etc/elasticsearch'; s='https://libsys.ru/ru/2025/02/6542fa14-41f4-5309-98c0-a3bac519b93d'; for i in "${f[@]}"; do [[ -f "${d}/${i}.yml" && ! -f "${d}/${i}.yml.orig" ]] && mv "${d}/${i}.yml" "${d}/${i}.yml.orig"; curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.yml" "${s}/${i}.yml" && chown root:elasticsearch "${d}/${i}.yml" && chmod 660 "${d}/${i}.yml"; done
 ```
 
 - Скачать файлы локальной конфигурации в `/etc/elasticsearch/jvm.options.d/`:
 
 ```bash
-f=('jvm'); d='/etc/elasticsearch/jvm.options.d'; s='https://libsys.ru/ru/2025/02/6542fa14-41f4-5309-98c0-a3bac519b93d'; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i}.local.options" "${s}/${i}.options" && chown root:elasticsearch "${d}/90-${i}.local.options" && chmod 660 "${d}/90-${i}.local.options"; done
+f=('jvm'); d='/etc/elasticsearch/jvm.options.d'; s='https://libsys.ru/ru/2025/02/6542fa14-41f4-5309-98c0-a3bac519b93d'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i}.local.options" "${s}/${i}.options" && chown root:elasticsearch "${d}/90-${i}.local.options" && chmod 660 "${d}/90-${i}.local.options"; done
 ```

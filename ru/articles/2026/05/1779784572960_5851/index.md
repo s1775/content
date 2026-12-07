@@ -74,12 +74,10 @@ curl -fsSL 'http://deb.freepbx.org/gpg/aptly-pubkey.asc' | gpg --dearmor -o '/et
 . '/etc/os-release' && echo -e "X-Repolib-Name: FreePBX\nTypes: deb\nURIs: http://deb.freepbx.org/freepbx17-prod\nSuites: ${VERSION_CODENAME}\nComponents: main\nSigned-By: /etc/apt/keyrings/freepbx.gpg\n" | tee '/etc/apt/sources.list.d/freepbx.sources' > '/dev/null'
 ```
 
-- Создать файлы предпочтений `/etc/apt/preferences.d/freepbx.pref` со следующим содержанием:
+- Скачать файл предпочтений в `/etc/apt/preferences.d/`:
 
-```
-Package: *
-Pin: origin deb.freepbx.org
-Pin-Priority: 600
+```bash
+f=('freepbx'); d='/etc/apt/preferences.d'; s='https://libsys.ru/ru/2026/05/693f58bc-7dc2-50f2-a73a-59523931ea74'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.pref" "${s}/${i}.pref"; done
 ```
 
 ## Установка

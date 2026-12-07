@@ -76,7 +76,7 @@ apt update && apt install --yes syslog-ng
 - Создать файлы локальной конфигурации в `/etc/syslog-ng/conf.d/`:
 
 ```bash
-f=('local'); d='/etc/syslog-ng/conf.d'; s='https://libsys.ru/ru/2025/02/24f7d6b6-531f-5283-b693-4ca9d034f604'; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i}.conf" "${s}/${i}.conf"; done
+f=('local'); d='/etc/syslog-ng/conf.d'; s='https://libsys.ru/ru/2025/02/24f7d6b6-531f-5283-b693-4ca9d034f604'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i}.conf" "${s}/${i}.conf"; done
 ```
 
 ## Сервер логов

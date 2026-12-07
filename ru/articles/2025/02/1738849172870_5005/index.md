@@ -62,7 +62,7 @@ export GRAYLOG_VER='6.1'
 - Скачать и установить ключ репозитория:
 
 ```bash
-curl -fsSLo '/etc/apt/keyrings/graylog.gpg' 'https://libsys.ru/ru/2025/02/21804a64-d47a-5563-a050-47029e5cb5a3/graylog.gpg'
+curl --retry 10 --retry-all-errors -fsSLo '/etc/apt/keyrings/graylog.gpg' 'https://libsys.ru/ru/2025/02/21804a64-d47a-5563-a050-47029e5cb5a3/graylog.gpg'
 ```
 
 - Создать файл репозитория `/etc/apt/sources.list.d/graylog.sources`:
@@ -84,7 +84,7 @@ apt update && apt install --yes graylog-server
 - Скачать файл основной конфигурации `server.conf` в `/etc/graylog/server/`:
 
 ```bash
-f=('server'); d='/etc/graylog/server'; s='https://libsys.ru/ru/2025/02/21804a64-d47a-5563-a050-47029e5cb5a3'; for i in "${f[@]}"; do [[ -f "${d}/${i}.conf" && ! -f "${d}/${i}.conf.orig" ]] && mv "${d}/${i}.conf" "${d}/${i}.conf.orig"; curl -fsSLo "${d}/${i}.conf" "${s}/${i}.conf"; done
+f=('server'); d='/etc/graylog/server'; s='https://libsys.ru/ru/2025/02/21804a64-d47a-5563-a050-47029e5cb5a3'; for i in "${f[@]}"; do [[ -f "${d}/${i}.conf" && ! -f "${d}/${i}.conf.orig" ]] && mv "${d}/${i}.conf" "${d}/${i}.conf.orig"; curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.conf" "${s}/${i}.conf"; done
 ```
 
 - Создать пароль для `password_secret`:
@@ -105,5 +105,5 @@ echo -n 'Enter Password: ' && head -1 < '/dev/stdin' | tr -d '\n' | sha256sum | 
 - Скачать файл сайта `graylog-ssl.conf` в `/etc/angie/http.d/`:
 
 ```bash
-f=('graylog-ssl'); d='/etc/angie/http.d'; s='https://libsys.ru/ru/2025/02/21804a64-d47a-5563-a050-47029e5cb5a3'; for i in "${f[@]}"; do curl -fsSLo "${d}/${i}.conf" "${s}/${i}.conf"; done
+f=('graylog-ssl'); d='/etc/angie/http.d'; s='https://libsys.ru/ru/2025/02/21804a64-d47a-5563-a050-47029e5cb5a3'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.conf" "${s}/${i}.conf"; done
 ```

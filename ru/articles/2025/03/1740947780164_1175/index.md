@@ -61,10 +61,10 @@ draft: 0
 . '/etc/os-release' && echo -e "X-Repolib-Name: AlviStack\nTypes: deb\nURIs: https://download.opensuse.org/repositories/home:/alvistack/Debian_${VERSION_ID}\nSuites: /\nSigned-By: /etc/apt/keyrings/alvistack.gpg"| tee '/etc/apt/sources.list.d/alvistack.sources' > '/dev/null'
 ```
 
-- Скачать файлы предпочтений в `/etc/apt/preferences.d/`:
+- Скачать файл предпочтений в `/etc/apt/preferences.d/`:
 
 ```bash
-f=('alvistack'); d='/etc/apt/preferences.d'; s='https://libsys.ru/ru/2025/03/dc9141c4-2dd5-54cf-b40b-8468694b9250'; for i in "${f[@]}"; do curl -fsSLo "${d}/${i}.pref" "${s}/${i}.pref"; done
+f=('alvistack'); d='/etc/apt/preferences.d'; s='https://libsys.ru/ru/2025/03/dc9141c4-2dd5-54cf-b40b-8468694b9250'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.pref" "${s}/${i}.pref"; done
 ```
 
 ## Установка
@@ -78,7 +78,7 @@ apt update && apt install --yes -t 'l=home:alvistack' podman podman-compose buil
 - Скачать файлы конфигурации в `/etc/containers/`:
 
 ```bash
-f=('containers' 'storage'); d='/etc/containers'; s='https://libsys.ru/ru/2025/03/dc9141c4-2dd5-54cf-b40b-8468694b9250'; for i in "${f[@]}"; do curl -fsSLo "${d}/${i}.conf" "${s}/${i}.conf"; done
+f=('containers' 'storage'); d='/etc/containers'; s='https://libsys.ru/ru/2025/03/dc9141c4-2dd5-54cf-b40b-8468694b9250'; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/${i}.conf" "${s}/${i}.conf"; done
 ```
 
 - Привести `chain input` в конфигурации `/etc/nftables.conf` к следующему виду:

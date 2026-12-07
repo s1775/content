@@ -80,5 +80,5 @@ f='/etc/redis/redis.conf'; [[ -f "${f}" && ! -f "${f}.orig" ]] && mv "${f}" "${f
 - Скачать файлы локальной конфигурации в `/etc/redis/conf.d/`:
 
 ```bash
-f=('redis'); d='/etc/redis/conf.d'; s='https://libsys.ru/ru/2025/02/0b81ff23-9991-59cc-8c64-370b86ad2263'; [[ ! -d "${d}" ]] && mkdir "${d}"; for i in "${f[@]}"; do curl -fsSLo "${d}/90-${i}.local.conf" "${s}/${i}.conf"; done
+f=('redis'); d='/etc/redis/conf.d'; s='https://libsys.ru/ru/2025/02/0b81ff23-9991-59cc-8c64-370b86ad2263'; [[ ! -d "${d}" ]] && mkdir "${d}"; for i in "${f[@]}"; do curl --retry 10 --retry-all-errors -fsSLo "${d}/90-${i}.local.conf" "${s}/${i}.conf"; done
 ```
