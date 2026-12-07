@@ -273,6 +273,12 @@ create database if not exists zabbix; create user if not exists zabbix identifie
 /usr/share/zabbix/sql-scripts/clickhouse/history_all.sh --server 'http://127.0.0.1:8123' --db 'zabbix' --user 'zabbix' --password 'SECRET' --ttl '157680000' --partition 'toYYYYMM'
 ```
 
+- Создать файл `/etc/systemd/system/zabbix-server.service.d/override.conf` для исправления зависания Zabbix Server при работе с ClickHouse:
+
+```bash
+d='/etc/systemd/system/zabbix-server.service.d'; [[ ! -d "${d}" ]] && mkdir "${d}"; echo -e "[Unit]\nAfter=clickhouse-server.service\nWants=clickhouse-server.service\n\n[Service]\nTimeoutStopSec=60s" > "${d}/override.conf" && systemctl daemon-reload
+```
+
 ## Zabbix Agent
 
 Установка и настройка Zabbix Agent.
