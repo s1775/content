@@ -264,7 +264,7 @@ clickhouse-client --user 'default'
 - Создать таблицу `zabbix`, пользователя `zabbix` и дать соответствующие разрешения:
 
 ```sql
-create database if not exists zabbix; create user if not exists zabbix identified with sha256_password by 'SECRET'; grant create, alter, drop, insert, select, update, optimize on zabbix.* to zabbix; quit
+create database if not exists zabbix; create user if not exists zabbix identified with sha256_password by 'SECRET'; grant create, alter, drop, insert, select, update, optimize on zabbix.* to zabbix;
 ```
 
 - Импортировать схему Zabbix History в базу данных ClickHouse с TTL в 5 лет и разделами `toYYYYMM`:
